@@ -1,0 +1,89 @@
+.lex-portal {
+  --ink:#191820;
+  --paper:#f0eee7;
+  --lavender:#d6cbed;
+  --purple:#654794;
+  --line:#bcb3c4;
+  color:var(--ink);
+  background:var(--paper);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  line-height:1.55;
+}
+.lex-portal a { text-underline-offset:.25em }
+.lex-portal :focus-visible { outline:2px solid #7659ae; outline-offset:4px }
+.portal-skip { position:absolute; top:.75rem; left:.75rem; z-index:5; color:var(--ink); background:var(--paper); padding:.5rem; transform:translateY(-200%) }
+.portal-skip:focus { transform:none }
+.portal-header,.portal-footer { background:var(--ink); color:#f0eee7 }
+.portal-header-in,.portal-main,.portal-footer>div { width:min(100% - 3rem, 76rem); margin-inline:auto }
+.portal-header-in,.portal-footer>div { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.3rem; padding-block:1.4rem }
+.portal-header img { width:125px; height:auto }
+.portal-header nav,.portal-footer nav { display:flex; flex-wrap:wrap; gap:1.1rem; font:400 .78rem var(--lex-mono),monospace }
+.portal-header nav a,.portal-footer a { padding-block:.3rem }
+.portal-header a:hover,.portal-footer a:hover,.portal-header nav a[aria-current] { color:#d5c1ff; text-decoration:underline }
+.portal-mobile-nav { display:none }
+.portal-main { flex:1; padding-block:clamp(2rem,6vw,5rem); min-width:0 }
+.portal-intro { border-bottom:1px solid var(--line); margin-bottom:2rem; padding-bottom:clamp(1.5rem,4vw,3rem); display:flex; align-items:end; justify-content:space-between; gap:1.75rem }
+.portal-intro>div { min-width:0 }
+.portal-strands { flex:0 0 18%; max-width:17rem; margin-bottom:.2rem; stroke:#7659ae; stroke-width:1.15; opacity:.72 }
+.portal-label,.portal-meta { font:400 .8rem/1.5 var(--lex-mono),monospace; color:var(--purple) }
+.portal-label { text-transform:uppercase; letter-spacing:.13em; margin-bottom:1.2rem }
+.portal-intro h1,.lex-portal h2,.lex-portal h3 { font-family:var(--lex-display),Arial,sans-serif; font-weight:650; line-height:1.02; letter-spacing:-.055em; overflow-wrap:anywhere }
+.portal-intro h1 { font-size:clamp(2.85rem,7.5vw,7.5rem); line-height:.94 }
+.portal-intro em { font:italic 400 1.15em/.8 var(--lex-editorial),Georgia,serif; color:var(--purple); letter-spacing:-.035em }
+.portal-lead { max-width:42rem; margin-top:1.35rem; font-size:clamp(1rem,2vw,1.25rem) }
+.lex-portal h2 { font-size:clamp(1.55rem,3vw,2.4rem); margin-block:1rem .75rem }
+.lex-portal h3 { font-size:1.3rem; margin-block:1rem .5rem }
+.portal-jump { display:inline-block; text-decoration:underline; color:var(--purple); margin:.5rem 1rem .5rem 0 }
+.portal-jump:hover { color:var(--ink) }
+.portal-empty,.portal-band { padding:1.1rem 1.4rem; background:var(--lavender); margin-block:1rem }
+.portal-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.5rem,6vw,6rem) }
+.portal-docs { grid-template-columns:minmax(10rem,1fr) minmax(0,3fr) }
+.portal-row { border-bottom:1px solid var(--line); padding-block:1.15rem; overflow-wrap:anywhere }
+.portal-row:first-child { border-top:1px solid var(--line) }
+.portal-stack { display:grid; gap:1.4rem }
+.portal-form,.portal-filter { display:grid; gap:1rem; max-width:39rem; margin-block:1.15rem }
+.portal-field { display:grid; gap:.3rem; min-width:0 }
+.portal-field label,.portal-filter label { font:500 .82rem/1.5 var(--lex-mono),monospace }
+.lex-portal input:not([type=hidden]),.lex-portal select,.lex-portal textarea { border:1px solid #8e8298; border-radius:0; background:#fffdf6; padding:.55rem .65rem; width:100%; min-width:0; color:var(--ink) }
+.lex-portal textarea { resize:vertical }
+.portal-button { background:var(--ink); border:1px solid var(--ink); padding:.6rem 1rem; cursor:pointer; color:var(--paper); width:fit-content; min-height:2.6rem; font:500 .82rem var(--lex-mono),monospace }
+.portal-button:hover { background:#64468d }
+.portal-button:disabled { opacity:.65; cursor:wait }
+.portal-error,.portal-success { padding:.65rem .8rem; border-inline-start:3px solid }
+.portal-error { background:#fae3e3;color:#7e2032 }
+.portal-success { background:#dfebdd;color:#285235 }
+.portal-markdown { max-width:71ch; overflow-wrap:anywhere }
+.portal-markdown p,.portal-markdown ul,.portal-markdown ol,.portal-markdown blockquote { margin-block:.85rem }
+.portal-markdown ol,.portal-markdown ul { padding-inline-start:1.5rem }
+.portal-markdown ul { list-style:disc }
+.portal-markdown ol { list-style:decimal }
+.portal-markdown a { color:var(--purple); text-decoration:underline }
+.portal-markdown blockquote { padding-inline-start:1rem; border-inline-start:2px solid var(--purple) }
+.portal-code { background:var(--ink); color:#f3eefb; overflow:auto; max-width:100%; padding:1.1rem; margin-block:.9rem; font:.9rem/1.6 var(--lex-mono),monospace; tab-size:4 }
+.portal-code code { font:inherit }
+.portal-code .key { color:#dbc3ff }
+.portal-code .str { color:#e4cf94 }
+.portal-code .num { color:#a0dcce }
+.portal-code .comment { color:#b3abbf }
+.portal-checksum { font:.78rem var(--lex-mono),monospace; overflow-wrap:anywhere }
+.portal-tabs { display:flex; flex-wrap:wrap; gap:.45rem 1rem; padding-bottom:1rem; border-bottom:1px solid var(--line); margin-bottom:1.5rem }
+.portal-tabs a { text-decoration:underline }
+.portal-toc { margin-bottom:1.4rem }
+.portal-toc a { display:block; text-decoration:underline }
+.portal-panel summary { cursor:pointer; font-weight:600 }
+.portal-status { margin-block:.7rem }
+@media (max-width: 780px) {
+  .portal-header-in,.portal-main,.portal-footer>div { width:calc(100% - 2rem) }
+  .portal-header-in { display:grid; grid-template-columns:1fr auto; align-items:start }
+  .portal-desktop-nav { display:none }
+  .portal-mobile-nav { display:block; text-align:right; font-family:var(--lex-mono),monospace }
+  .portal-mobile-nav[open] { grid-column:2 }
+  .portal-mobile-nav nav { display:grid; margin-top:1rem }
+  .portal-grid { grid-template-columns:minmax(0,1fr) }
+  .portal-strands { display:none }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lex-portal *, .lex-portal *::before, .lex-portal *::after { animation:none !important; scroll-behavior:auto !important; transition:none !important }
+}
