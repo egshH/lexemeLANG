@@ -1,73 +1,44 @@
 # Lexeme Website
 
-The website for **Lexeme** — a small interpreted programming language written in Go and inspired by Thorsten Ball's book *Writing an Interpreter in Go*.
+Lexeme Website is the portal for Lexeme documentation, code examples, release notes, and downloads. It also lets users request Early Access and gives maintainers a dashboard for managing content, accounts, and builds.
 
-This repository contains the website project for Lexeme. The goal is to make the language easier to explore, learn, and use by bringing its documentation and examples together in one place.
+## Explore the site
 
-## About Lexeme
+| Section | What you can do |
+| --- | --- |
+| `/` | Explore the landing page and its animated code terminal. |
+| `/docs`, `/examples` | Search the documentation and browse syntax-highlighted examples. |
+| `/changelog`, `/download` | Read release notes and find builds available to your account. |
+| `/register`, `/login`, `/profile` | Create an account, verify your email, recover access, and manage your profile. |
+| `/early-access` | Submit a request and track its status. |
+| `/admin` | Review requests, manage users and releases, edit content, and inspect the audit log. |
 
-Lexeme is a lightweight, dynamically typed language with familiar, JavaScript-like syntax.
+## Run the website locally
 
-It supports:
+Use Node.js 24 and npm. Fully configured accounts, documentation, and releases require PostgreSQL with the `lexeme` schema. Email verification and password recovery require an SMTP service or a local test inbox.
 
-- Variables declared with `let` and constants declared with `const`
-- Strings, integers, booleans, arrays, and hash maps
-- Functions, closures, and return values
-- Conditionals with `if` and `else`
-- Loops with `for`, `break`, and `continue`
-- Error handling with `try` and `catch`
-- Built-in functions for input, output, and working with data
-
-## Website Goals
-
-The website is being built as a home for:
-
-- **Getting started** — install Lexeme and run your first program
-- **Language guide** — learn the syntax and core concepts
-- **Code examples** — see Lexeme in action
-- **Reference** — look up language features and built-in functions
-
-> The website is a work in progress. Its content and features may change during development.
-
-## Quick Example
-
-```js
-const greeting = "Hello, world!"
-print(greeting)
-
-let add = fn(a, b) {
-    return a + b
-}
-
-print(add(5, 10)) // 15
+```powershell
+cd web
+npm ci
+if (!(Test-Path .env.local)) { Copy-Item .env.example .env.local }
+npm run dev
 ```
 
-## Run Lexeme Locally
+Open [http://localhost:3000](http://localhost:3000). See the [operations guide](OPERATIONS.md) for database migrations, email settings, the first administrator, and private storage for release files. The [environment template](web/.env.example) lists the available settings.
 
-Install the interpreter with Go:
+## Project structure
 
-```bash
-git clone https://github.com/egshH/Lexeme.git
-cd Lexeme/cmd/lexeme
-go install
+- [`web/`](web/) contains the Next.js application, page layouts, server actions, and download endpoint.
+- [`database/`](database/) contains the PostgreSQL schema, migrations, and starter documentation data.
+- The [Lexeme interpreter](https://github.com/egshH/Lexeme) is maintained in its own repository.
+
+## Checks
+
+From `web/`, run:
+
+```powershell
+npm run lint
+npm run typecheck
+npm test
+npm run build
 ```
-
-Run a `.lex` script:
-
-```bash
-lexeme hello.lex
-```
-
-Or launch Lexeme without arguments to start the interactive REPL:
-
-```bash
-lexeme
-```
-
-## Related Project
-
-- [Lexeme — interpreter source code and language documentation](https://github.com/egshH/Lexeme)
-
-## License
-
-See the repository's license file, if provided.
